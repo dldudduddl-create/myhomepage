@@ -1,0 +1,322 @@
+{
+  "brand": {
+    "name": "김주리 곤드레밥집",
+    "slogan": "오늘은 상 받으세요.",
+    "category": "2015 구월점 · 2021 서구점 | 이재하김치 공식몰",
+    "layoutStyle": "editorial",
+    "primaryColor": "#16422C",
+    "logoUrl": "/images/brand/logo-gondre-horizontal.png",
+    "subLogoUrl": "/images/brand/logo-leejaeha-kimchi.png",
+    "heroBadge": "강원도 영월 계약재배 생곤드레 · 100% 국내산 수제김치 당일 출고",
+    "heroTitle": "오늘은 상 받으세요.\n정성껏 차려낸 김주리 곤드레밥집",
+    "heroSubtitle": "평생 가족을 위해 밥상을 차려오신 어머님들께 이제는 저희가 정성껏 한 상을 차려드립니다. 강원도 영월 생곤드레로 지은 곤드레밥과 100% 국내산 농산물·신안 천일염으로 매일 아침 담근 이재하김치를 만나보세요.",
+    "heroImage": "/images/brand/geotjeori-bowl.jpg",
+    "ctaText": "온라인 김치 · 매장 한상 보기",
+    "productSectionBadge": "ONLINE KIMCHI · OFFLINE HANSANG",
+    "productSectionTitle": "온라인 수제김치 & 오프라인 대표 한상",
+    "productSectionSubtitle": "매일 아침 버무려 당일 출고하는 이재하김치와 매장의 정갈한 한상차림",
+    "navLabels": {
+      "products": "온라인몰",
+      "usp": "브랜드 특징",
+      "about": "사업 철학",
+      "photoReviews": "포토리뷰",
+      "community": "단골라운지"
+    }
+  },
+  "products": [
+    {
+      "id": "prod-ljh-g1",
+      "badge": "당일생산·출고",
+      "categoryTag": "[온라인] 겉절이김치",
+      "name": "이재하김치 겉절이김치 1kg",
+      "summary": "100% 국내산 농산물·고춧가루·새우젓·까나리액젓·신안 천일염으로 매일 아침 버무린 겉절이김치",
+      "description": "당일 생산·당일 출고로 갓 담근 김치의 신선함과 아삭한 식감, 풍부한 감칠맛을 전합니다.",
+      "originalPrice": 15000,
+      "price": 12900,
+      "imageUrl": "/images/brand/geotjeori-chopsticks.jpg",
+      "inStock": true
+    },
+    {
+      "id": "prod-ljh-g2",
+      "badge": "베스트 1위",
+      "categoryTag": "[온라인] 겉절이김치",
+      "name": "이재하김치 겉절이김치 2kg",
+      "summary": "매장에서 매일 아침 정성껏 버무려 보내는 온가족 실속 2kg 겉절이김치",
+      "description": "100% 국내산 배추와 비법 양념을 사용해 집에서도 곤드레밥집 식탁 그대로의 아삭한 맛을 즐기실 수 있습니다.",
+      "originalPrice": 28000,
+      "price": 25000,
+      "imageUrl": "/images/brand/geotjeori-bowl.jpg",
+      "inStock": true
+    },
+    {
+      "id": "prod-ljh-g4",
+      "badge": "가족 대용량",
+      "categoryTag": "[온라인] 겉절이김치",
+      "name": "이재하김치 겉절이김치 4kg",
+      "summary": "대가족 식탁·부모님 댁 선물로 가장 많이 찾는 넉넉한 4kg 당일 출고",
+      "description": "이중 밀봉 위생 용기와 아이스박스 포장으로 국물 샐 걱정 없이 산지처럼 신선하게 도착합니다.",
+      "originalPrice": 54000,
+      "price": 49000,
+      "imageUrl": "/images/brand/geotjeori-mixing.jpg",
+      "inStock": true
+    },
+    {
+      "id": "prod-ljh-y1",
+      "badge": "당일생산·출고",
+      "categoryTag": "[온라인] 열무김치",
+      "name": "이재하김치 열무김치 1kg",
+      "summary": "100% 국내산 열무·얼갈이와 신안 천일염, 특제 육수 양념으로 매일 아침 담근 열무김치",
+      "description": "풋내 없이 아삭하게 절여 시원칼칼한 국물 맛이 살아있는 밥도둑 수제 열무김치입니다.",
+      "originalPrice": 15000,
+      "price": 12900,
+      "imageUrl": "/images/brand/yeolmu-chopsticks.jpg",
+      "inStock": true
+    },
+    {
+      "id": "prod-ljh-y2",
+      "badge": "재구매 1위",
+      "categoryTag": "[온라인] 열무김치",
+      "name": "이재하김치 열무김치 2kg",
+      "summary": "비빔밥·열무국수에 찰떡궁합인 시원하고 깔끔한 2kg 실속 구성",
+      "description": "당일 생산·당일 출고 원칙으로 가장 신선한 상태의 열무김치를 집 앞까지 안전하게 보내드립니다.",
+      "originalPrice": 28000,
+      "price": 25000,
+      "imageUrl": "/images/brand/yeolmu-bowl.jpg",
+      "inStock": true
+    },
+    {
+      "id": "prod-ljh-y4",
+      "badge": "가족 대용량",
+      "categoryTag": "[온라인] 열무김치",
+      "name": "이재하김치 열무김치 4kg",
+      "summary": "온 가족이 넉넉하게 즐기는 4kg 대용량 수제 열무김치",
+      "description": "냉장 숙성할수록 시원한 감칠맛이 깊어져 사계절 내내 사랑받는 이재하김치의 대표 별미입니다.",
+      "originalPrice": 54000,
+      "price": 49000,
+      "imageUrl": "/images/brand/yeolmu-mixing.jpg",
+      "inStock": true
+    },
+    {
+      "id": "prod-off-1",
+      "badge": "오프라인 대표",
+      "categoryTag": "[오프라인] 매장 한상",
+      "name": "간장게장 한상",
+      "summary": "국내산 암꽃게로 정성껏 담근 감칠맛 가득한 간장게장과 곤드레밥상이 어우러져 더욱 푸짐하게 즐길 수 있는 한 상입니다.",
+      "description": "구월점·서구점 매장에서 즐기는 시그니처 프리미엄 한상 메뉴입니다.",
+      "originalPrice": 29000,
+      "price": 29000,
+      "imageUrl": "/images/brand/gejang-hansang.jpg",
+      "inStock": true
+    },
+    {
+      "id": "prod-off-2",
+      "badge": "매장 인기",
+      "categoryTag": "[오프라인] 매장 한상",
+      "name": "코다리 한상",
+      "summary": "매콤달콤한 양념을 듬뿍 얹은 코다리구이와 곤드레밥상이 어우러져 풍성한 맛을 즐길 수 있는 한 상입니다.",
+      "description": "겉은 바삭하고 속은 촉촉한 코다리구이와 정갈한 유기그릇 반찬이 함께 제공됩니다.",
+      "originalPrice": 24000,
+      "price": 24000,
+      "imageUrl": "/images/brand/kodari-hansang.jpg",
+      "inStock": true
+    },
+    {
+      "id": "prod-off-3",
+      "badge": "가족 추천",
+      "categoryTag": "[오프라인] 매장 한상",
+      "name": "곤드레밥상 특선",
+      "summary": "기본 곤드레밥상에 한우와 한돈을 섞어 만든 육즙 가득한 떡갈비를 곁들여 더욱 든든하고 풍성하게 즐길 수 있는 한 상입니다.",
+      "description": "아이부터 어르신까지 온 가족이 함께 즐기기 좋은 육즙 가득한 한육떡갈비 정식입니다.",
+      "originalPrice": 20000,
+      "price": 20000,
+      "imageUrl": "/images/brand/tteokgalbi-hansang.jpg",
+      "inStock": true
+    },
+    {
+      "id": "prod-off-4",
+      "badge": "시그니처 기본",
+      "categoryTag": "[오프라인] 매장 한상",
+      "name": "곤드레밥상 본연",
+      "summary": "강원도 영월에서 계약재배한 부드러운 생곤드레로 지은 곤드레밥과 구수한 된장찌개, 서대구이, 잡채, 수제 도토리묵, 직접 담근 김치 등 다채로운 반찬으로 구성된 곤드레밥집의 기본 한 상입니다.",
+      "description": "‘오늘은 상 받으세요’ 슬로건의 진심을 담은 김주리 곤드레밥집의 정갈한 기본 한 상입니다.",
+      "originalPrice": 15000,
+      "price": 15000,
+      "imageUrl": "/images/brand/gondre-bapsang.jpg",
+      "inStock": true
+    }
+  ],
+  "sections": {
+    "about": {
+      "enabled": true,
+      "badge": "사업 철학 · 기분 좋은 가치를 전하는 집",
+      "title": "평생 가족을 위해 밥상을 차려오신 어머님들께,\n이제는 저희가 정성껏 한 상을 차려드리고 싶습니다",
+      "description": "누군가의 어머니로, 아내로, 가족의 식사를 책임지며 묵묵히 애써오신 분들께 ‘그동안 참 고생 많으셨습니다’라는 감사와 존경의 마음을 음식과 서비스에 담아 전합니다.\n\n좋은 식재료로 만든 정직한 음식과 따뜻한 환대를 통해 누구나 오롯이 대접받는 기쁨을 느끼고, 한 끼의 식사가 일상의 작은 행복이 될 수 있도록 하는 것. 이것이 김주리 곤드레밥집이 추구하는 ‘기분 좋은 가치를 전하는 집’의 의미입니다.",
+      "imageUrl": "/images/brand/master-leejaeha-kimchi.jpg",
+      "stats": [
+        {
+          "label": "인천 직영 매장",
+          "value": "구월·서구점"
+        },
+        {
+          "label": "영월 생곤드레·국산재료",
+          "value": "100%"
+        },
+        {
+          "label": "수제김치 생산",
+          "value": "당일 출고"
+        }
+      ]
+    },
+    "usp": {
+      "enabled": true,
+      "title": "‘오늘은 상 받으세요’ 김주리 곤드레밥집의 특징",
+      "subtitle": "김주리 곤드레밥집은 ‘오늘은 상 받으세요’라는 슬로건 아래 푸짐하고 정갈한 한 상을 선보이는 한식 브랜드입니다.",
+      "items": [
+        {
+          "icon": "Sparkles",
+          "title": "강원도 영월 계약재배 생곤드레밥",
+          "desc": "강원도 영월에서 계약재배한 부드러운 생곤드레로 지은 향긋한 곤드레밥과 정성껏 만든 다양한 반찬을 정갈하게 차려드립니다."
+        },
+        {
+          "icon": "ShieldCheck",
+          "title": "100% 국내산 수제김치 당일 생산·출고",
+          "desc": "100% 국내산 농산물, 고춧가루, 새우젓, 까나리액젓, 신안 천일염을 사용해 매일 아침 정성껏 버무려 당일 출고합니다."
+        },
+        {
+          "icon": "HeartHandshake",
+          "title": "2015 구월점 · 2021 서구점 따뜻한 환대",
+          "desc": "한결같은 맛과 정성을 바탕으로 온 가족이 편안하게 식사할 수 있는 공간과 오롯이 대접받는 따뜻한 서비스를 제공합니다."
+        }
+      ]
+    },
+    "reviews": {
+      "enabled": true,
+      "title": "곤드레밥집 단골들이 먼저 증명한 진짜 후기",
+      "subtitle": "매장에서 반하고 집으로 주문해 다시 찾는 솔직한 밥상 이야기입니다.",
+      "items": [
+        {
+          "id": "rev-ljh-1",
+          "author": "김*연 VIP",
+          "tag": "겉절이 2kg 재구매",
+          "rating": 5,
+          "content": "서구점 갈 때마다 김치 두 접시는 꼭 비우고 왔는데 집에서 받으니 아삭함과 양념 맛 그대로네요. 수육 삶아 먹었더니 순식간에 동났어요!"
+        },
+        {
+          "id": "rev-ljh-2",
+          "author": "박*훈 단골님",
+          "tag": "열무김치 2kg",
+          "rating": 5,
+          "content": "풋내 전혀 없고 국물이 정말 시원하고 깔끔합니다. 보리밥에 열무김치랑 참기름만 둘러 비벼 먹어도 한 그릇 뚝딱이에요."
+        },
+        {
+          "id": "rev-ljh-3",
+          "author": "이*미 고객님",
+          "tag": "겉절이 4kg 대용량",
+          "rating": 5,
+          "content": "아이스박스랑 이중 밀봉 포장이 너무 꼼꼼해서 국물 한 방울 안 샜어요. 친정엄마께 보내드렸더니 사먹은 김치 중 최고라고 하십니다."
+        }
+      ]
+    },
+    "photoReviews": {
+      "enabled": true,
+      "badge": "REAL TABLE GALLERY",
+      "title": "정갈한 우리 집 유기그릇 한상 포토 리뷰",
+      "subtitle": "김주리 곤드레밥집과 이재하김치로 차려낸 고객님들의 생생한 밥상 후기입니다.",
+      "items": [
+        {
+          "id": "pr-ljh-1",
+          "author": "송*라 VIP",
+          "productName": "간장게장 한상",
+          "rating": 5,
+          "imageUrl": "/images/brand/hansang-grand-vertical.jpg",
+          "content": "주말 가족 식사로 간장게장 한상에 갓 온 겉절이까지 올렸더니 정말 대접받는 기분이었어요!",
+          "likes": 54,
+          "createdAt": "2026-12-18"
+        },
+        {
+          "id": "pr-ljh-2",
+          "author": "최*은 단골님",
+          "productName": "이재하김치 겉절이김치 1kg",
+          "rating": 5,
+          "imageUrl": "/images/brand/geotjeori-mixing.jpg",
+          "content": "진짜 당일 버무려서 온 게 티가 날 만큼 배추가 아삭아삭하고 양념 색감이 끝내줘요.",
+          "likes": 41,
+          "createdAt": "2026-12-14"
+        },
+        {
+          "id": "pr-ljh-3",
+          "author": "정*수 고객님",
+          "productName": "이재하김치 열무김치 2kg",
+          "rating": 5,
+          "imageUrl": "/images/brand/yeolmu-mixing.jpg",
+          "content": "익히지 않아도 맛있고 이틀 냉장 숙성해 국수 말아 먹으니 밖에서 사 먹는 것보다 훨씬 맛있습니다.",
+          "likes": 36,
+          "createdAt": "2026-12-10"
+        },
+        {
+          "id": "pr-ljh-4",
+          "author": "한*정 단골님",
+          "productName": "곤드레밥상 특선",
+          "rating": 5,
+          "imageUrl": "/images/brand/tteokgalbi-closeup.jpg",
+          "content": "아이들이 좋아하는 육즙 가득한 떡갈비에 어른들은 겉절이 곁들이니 온 가족이 만족한 저녁이었어요.",
+          "likes": 29,
+          "createdAt": "2026-12-06"
+        }
+      ]
+    },
+    "community": {
+      "enabled": true,
+      "badge": "LOUNGE & NOTICE",
+      "title": "김주리 곤드레밥집 · 이재하김치 단골 라운지",
+      "subtitle": "당일 출고 공지, 김치 맛있게 먹는 팁, 단체 주문 및 1:1 문의를 남겨주세요.",
+      "enableFreeBoard": true,
+      "enableNotice": true,
+      "enableQna": true
+    },
+    "faq": {
+      "enabled": true,
+      "title": "자주 묻는 질문 & 신선 배송 안내 (FAQ)",
+      "items": [
+        {
+          "id": "faq-ljh-1",
+          "question": "언제 주문하면 당일 제조해서 출고되나요?",
+          "answer": "평일 오전(마감 시간 전) 결제 완료 건은 주문 확인 후 당일 갓 버무려 아이스박스로 신선 출고됩니다. 금요일 오후~주말 주문 건은 가장 신선한 상태로 받으실 수 있도록 월요일에 순차 발송합니다."
+        },
+        {
+          "id": "faq-ljh-2",
+          "question": "겉절이와 열무김치는 어떻게 보관하고 숙성하면 맛있나요?",
+          "answer": "수령 직후 바로 김치냉장고(0~2℃)에 보관해 주세요. 겉절이는 갓 버무린 아삭한 맛으로 바로 드시거나 1~2일 숙성 후 드시면 감칠맛이 깊어지며, 열무김치는 실온에서 반나절 정도 익힌 뒤 냉장 보관하시면 시원한 맛이 살아납니다."
+        },
+        {
+          "id": "faq-ljh-3",
+          "question": "부모님 댁·지인 선물용이나 기업 단체 주문도 가능한가요?",
+          "answer": "네! 1kg·2kg·4kg 원하시는 용량과 수량, 배송일로 맞춰 보내드립니다. 10세트 이상 단체 주문은 단골 라운지 1:1 문의 또는 고객센터(032-564-2522)로 연락해 주세요."
+        },
+        {
+          "id": "faq-ljh-4",
+          "question": "김주리 곤드레밥집 구월점·서구점 매장에서 식사도 가능한가요?",
+          "answer": "물론입니다! 구월점(2015, 인천 남동구 인주대로626번길 6)과 서구점(2021, 인천 서구 서곶로 253) 모두 매일 11:00~21:00 운영합니다. 구월점은 평일 15:00~17:00 브레이크타임이 있으니 참고해 주세요."
+        }
+      ]
+    }
+  },
+  "company": {
+    "companyName": "주식회사 본심푸드 (김주리 곤드레밥집 · 이재하김치)",
+    "ceoName": "김영주",
+    "businessNumber": "753-88-03036",
+    "phone": "032-564-2522",
+    "address": "인천광역시 서구 서곶로 253, 3층 (심곡동)",
+    "hours": "고객센터 평일 09:30 - 17:30 | 직영매장 매일 11:00 - 21:00",
+    "instagram": "@leejaeha_kimchi"
+  },
+  "geo": {
+    "entityType": "Restaurant",
+    "oneLineDefinition": "김주리 곤드레밥집은 '오늘은 상 받으세요.' 슬로건 아래 강원도 영월 계약재배 생곤드레밥과 100% 국내산 재료로 매일 아침 담근 이재하김치를 선보이는 인천 대표 한식 브랜드입니다.",
+    "sameAsLinks": {
+      "instagram": "https://www.instagram.com/leejaeha_kimchi/",
+      "youtube": "https://youtube.com/channel/UCkOxOX-f23Oe7vvvlIotJOQ?si=z594wTQwIJbXNwph",
+      "naverPlace": "https://smartstore.naver.com/kimchimaster2015"
+    }
+  }
+}
