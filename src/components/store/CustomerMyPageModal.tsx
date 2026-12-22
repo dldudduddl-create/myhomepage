@@ -44,6 +44,7 @@ interface CustomerMyPageModalProps {
   initialView?: 'login' | 'forgot' | 'benefits' | 'password';
   onCustomerChange?: (customer: CustomerProfile | null) => void;
   onSwitchToRegister?: () => void;
+  locale?: 'ko' | 'en';
 }
 
 export default function CustomerMyPageModal({
@@ -54,7 +55,9 @@ export default function CustomerMyPageModal({
   initialView = 'login',
   onCustomerChange,
   onSwitchToRegister,
+  locale = 'ko',
 }: CustomerMyPageModalProps) {
+  const isEn = locale === 'en';
   const [loadingSession, setLoadingSession] = useState(false);
   const [customer, setCustomer] = useState<CustomerProfile | null>(null);
   const [couponDetails, setCouponDetails] = useState<CouponDetailItem[]>([]);
@@ -387,7 +390,7 @@ export default function CustomerMyPageModal({
                 className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-bold text-gray-600 hover:bg-red-50 hover:text-red-600"
               >
                 <LogOut className="h-3.5 w-3.5" />
-                로그아웃
+                {isEn ? 'Sign Out' : '로그아웃'}
               </button>
             </div>
 
@@ -403,7 +406,7 @@ export default function CustomerMyPageModal({
                 }`}
               >
                 <Gift className="h-3.5 w-3.5" />
-                내 혜택 · 주문내역
+                {isEn ? 'My Benefits & Orders' : '내 혜택 · 주문내역'}
               </button>
               <button
                 type="button"
@@ -415,7 +418,7 @@ export default function CustomerMyPageModal({
                 }`}
               >
                 <KeyRound className="h-3.5 w-3.5" />
-                정보수정 · 비밀번호
+                {isEn ? 'Profile & Password' : '정보수정 · 비밀번호'}
               </button>
             </div>
 
@@ -756,10 +759,12 @@ export default function CustomerMyPageModal({
                 <UserCheck className="h-6 w-6" />
               </div>
               <h3 className="mt-4 text-center text-2xl sm:text-3xl font-extrabold text-gray-900">
-                로그인
+                {isEn ? 'Sign In' : '로그인'}
               </h3>
               <p className="mt-1.5 text-center text-sm text-gray-600">
-                주문 조회 및 회원 혜택을 위해 로그인해주세요.
+                {isEn
+                  ? 'Sign in to check your orders and member benefits.'
+                  : '주문 조회 및 회원 혜택을 위해 로그인해주세요.'}
               </p>
             </div>
 
@@ -767,7 +772,15 @@ export default function CustomerMyPageModal({
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700" htmlFor="cust-login-id">
-                    이메일 <span className="text-xs font-normal text-gray-400">(또는 휴대폰 번호)</span>
+                    {isEn ? (
+                      <>
+                        Email <span className="text-xs font-normal text-gray-400">(or Phone)</span>
+                      </>
+                    ) : (
+                      <>
+                        이메일 <span className="text-xs font-normal text-gray-400">(또는 휴대폰 번호)</span>
+                      </>
+                    )}
                   </label>
                   <input
                     id="cust-login-id"
@@ -783,7 +796,7 @@ export default function CustomerMyPageModal({
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700" htmlFor="cust-login-pwd">
-                    비밀번호
+                    {isEn ? 'Password' : '비밀번호'}
                   </label>
                   <div className="mt-1 relative">
                     <input
@@ -821,7 +834,7 @@ export default function CustomerMyPageModal({
                     htmlFor="cust-remember-me"
                     className="ml-2 block text-sm text-gray-900 cursor-pointer"
                   >
-                    로그인 유지
+                    {isEn ? 'Keep me signed in' : '로그인 유지'}
                   </label>
                 </div>
                 <div className="text-sm">
@@ -833,7 +846,7 @@ export default function CustomerMyPageModal({
                     }}
                     className="font-medium text-blue-600 hover:text-blue-500 cursor-pointer"
                   >
-                    비밀번호를 잊으셨나요?
+                    {isEn ? 'Forgot Password?' : '비밀번호를 잊으셨나요?'}
                   </button>
                 </div>
               </div>
@@ -850,20 +863,20 @@ export default function CustomerMyPageModal({
                 className="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {authBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                로그인
+                {isEn ? 'Sign In' : '로그인'}
               </button>
             </form>
 
             {onSwitchToRegister && (
               <div className="text-center mt-6">
                 <span className="text-sm text-gray-600">
-                  계정이 없으신가요?{' '}
+                  {isEn ? "Don't have an account? " : '계정이 없으신가요? '}
                   <button
                     type="button"
                     onClick={onSwitchToRegister}
                     className="font-medium text-blue-600 hover:text-blue-500 cursor-pointer"
                   >
-                    회원가입
+                    {isEn ? 'Join Now' : '회원가입'}
                   </button>
                 </span>
               </div>

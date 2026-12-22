@@ -5,9 +5,10 @@ import { MapPin, Phone, Clock, Award, Leaf, ExternalLink } from 'lucide-react';
 
 interface HeritageStorySectionProps {
   primaryColor?: string;
+  locale?: 'ko' | 'en';
 }
 
-const PROCESS_STEPS = [
+const PROCESS_STEPS_KO = [
   {
     step: '01',
     title: '100% 국내산 원재료 선별',
@@ -38,7 +39,38 @@ const PROCESS_STEPS = [
   },
 ];
 
-const HANSANG_GALLERY = [
+const PROCESS_STEPS_EN = [
+  {
+    step: '01',
+    title: '100% Korean Produce Selection',
+    desc: 'Every morning we hand-inspect firm Korean napa cabbage, tender yeolmu radish, sun-dried chili powder, garlic, ginger, and scallions.',
+    imageUrl: '/images/brand/ingredients-flatlay.jpg',
+    alt: 'Fresh Korean kimchi ingredients laid out neatly',
+  },
+  {
+    step: '02',
+    title: 'Fresh Prep & Light Sea-Salt Brining',
+    desc: 'Young radish greens, sweet onions, and red chilies are carefully trimmed and lightly brined in Shinan sea salt to lock in crunch.',
+    imageUrl: '/images/brand/ingredients-bowl.jpg',
+    alt: 'Freshly prepared onions, ginger, chili peppers, and greens',
+  },
+  {
+    step: '03',
+    title: 'Master’s Golden-Ratio Seasoning',
+    desc: 'House-simmered savory broth, glutinous rice paste, and fine-plus-coarse chili flakes blend into a bright, clean, deeply flavorful paste.',
+    imageUrl: '/images/brand/yeolmu-seasoning.jpg',
+    alt: 'Pouring house-made crimson kimchi seasoning paste',
+  },
+  {
+    step: '04',
+    title: 'Same-Day Hand Mixing & Cold Dispatch',
+    desc: 'Seasoned fresh to order each day, then double-sealed in hygienic containers with ice packs so every jar arrives crisp.',
+    imageUrl: '/images/brand/yeolmu-packing.jpg',
+    alt: 'Packing freshly mixed yeolmu kimchi into hygienic containers',
+  },
+];
+
+const HANSANG_GALLERY_KO = [
   {
     name: '간장게장 한상',
     price: '29,000원',
@@ -69,7 +101,76 @@ const HANSANG_GALLERY = [
   },
 ];
 
-const OFFICIAL_CHANNELS = [
+const HANSANG_GALLERY_EN = [
+  {
+    name: 'Soy-Marinated Crab Hansang',
+    price: '₩29,000',
+    tag: 'Signature',
+    desc: 'A lavish table pairing rich soy-marinated Korean female blue crab with fragrant Yeongwol gondre rice and seasonal banchan.',
+    imageUrl: '/images/brand/gejang-hansang.jpg',
+  },
+  {
+    name: 'Spicy Glazed Pollack Hansang',
+    price: '₩24,000',
+    tag: 'Popular',
+    desc: 'Crispy-outside, tender-inside pollack generously glazed in sweet-spicy house sauce alongside our full gondre bapsang.',
+    imageUrl: '/images/brand/kodari-hansang.jpg',
+  },
+  {
+    name: 'Special Gondre Bapsang',
+    price: '₩20,000',
+    tag: 'Family Pick',
+    desc: 'Our classic gondre bapsang elevated with juicy grilled tteokgalbi crafted from Korean Hanwoo beef and Handon pork.',
+    imageUrl: '/images/brand/tteokgalbi-hansang.jpg',
+  },
+  {
+    name: 'Original Gondre Bapsang',
+    price: '₩15,000',
+    tag: 'Classic',
+    desc: 'Tender contract-grown Yeongwol gondre rice, savory doenjang stew, grilled sole, japchae, handmade acorn jelly, and daily kimchi.',
+    imageUrl: '/images/brand/gondre-bapsang.jpg',
+  },
+];
+
+const BRANCH_STORES_KO = [
+  {
+    since: 'SINCE 2015',
+    name: '김주리 곤드레밥집 구월점',
+    address: '인천 남동구 인주대로626번길 6 (구월동 1148-1)',
+    phone: '032-427-2522',
+    hours: '매일 11:00 - 21:00 (평일 브레이크타임 15:00 - 17:00)',
+    note: '가천대 길병원 사거리 인근 · 명절 당일 휴무',
+  },
+  {
+    since: 'SINCE 2021',
+    name: '김주리 곤드레밥집 서구점',
+    address: '인천 서구 서곶로 253 (심곡동 261-8)',
+    phone: '032-565-2521',
+    hours: '매일 11:00 - 21:00 (라스트오더 마감 전 확인)',
+    note: '이재하김치 제조 공방(3층 본심푸드) 본점 연계',
+  },
+];
+
+const BRANCH_STORES_EN = [
+  {
+    since: 'SINCE 2015',
+    name: 'Kim Jury Gondre Bapsang · Guwol',
+    address: '6 Inju-daero 626beon-gil, Namdong-gu, Incheon (Guwol-dong 1148-1)',
+    phone: '+82-32-427-2522',
+    hours: 'Daily 11:00–21:00 (Weekday break 15:00–17:00)',
+    note: 'Near Gachon Gil Hospital Intersection · Closed on major holiday days',
+  },
+  {
+    since: 'SINCE 2021',
+    name: 'Kim Jury Gondre Bapsang · Seogu',
+    address: '253 Seogot-ro, Seo-gu, Incheon (Simgok-dong 261-8)',
+    phone: '+82-32-565-2521',
+    hours: 'Daily 11:00–21:00 (Check last order before closing)',
+    note: 'Connected to Lee Jae-ha Kimchi Workshop (3F Bonsim Food)',
+  },
+];
+
+const OFFICIAL_CHANNELS_KO = [
   {
     name: '네이버 스마트스토어',
     desc: '이재하김치 당일출고 공식 스토어',
@@ -90,28 +191,37 @@ const OFFICIAL_CHANNELS = [
   },
 ];
 
-const BRANCH_STORES = [
+const OFFICIAL_CHANNELS_EN = [
   {
-    since: 'SINCE 2015',
-    name: '김주리 곤드레밥집 구월점',
-    address: '인천 남동구 인주대로626번길 6 (구월동 1148-1)',
-    phone: '032-427-2522',
-    hours: '매일 11:00 - 21:00 (평일 브레이크타임 15:00 - 17:00)',
-    note: '가천대 길병원 사거리 인근 · 명절 당일 휴무',
+    name: 'Naver SmartStore',
+    desc: 'Official Lee Jae-ha Kimchi shop (KR)',
+    href: 'https://smartstore.naver.com/kimchimaster2015',
+    badge: 'STORE',
   },
   {
-    since: 'SINCE 2021',
-    name: '김주리 곤드레밥집 서구점',
-    address: '인천 서구 서곶로 253 (심곡동 261-8)',
-    phone: '032-565-2521',
-    hours: '매일 11:00 - 21:00 (라스트오더 마감 전 확인)',
-    note: '이재하김치 제조 공방(3층 본심푸드) 본점 연계',
+    name: 'Instagram @leejaeha_kimchi',
+    desc: 'Fresh daily kimchi-making stories',
+    href: 'https://www.instagram.com/leejaeha_kimchi/',
+    badge: 'INSTAGRAM',
+  },
+  {
+    name: 'Official YouTube Channel',
+    desc: 'Inside Kim Jury Gondre Bapsang',
+    href: 'https://youtube.com/channel/UCkOxOX-f23Oe7vvvlIotJOQ?si=z594wTQwIJbXNwph',
+    badge: 'YOUTUBE',
   },
 ];
 
 export default function HeritageStorySection({
   primaryColor = '#16422C',
+  locale = 'ko',
 }: HeritageStorySectionProps) {
+  const isEn = locale === 'en';
+  const processSteps = isEn ? PROCESS_STEPS_EN : PROCESS_STEPS_KO;
+  const hansangGallery = isEn ? HANSANG_GALLERY_EN : HANSANG_GALLERY_KO;
+  const branchStores = isEn ? BRANCH_STORES_EN : BRANCH_STORES_KO;
+  const officialChannels = isEn ? OFFICIAL_CHANNELS_EN : OFFICIAL_CHANNELS_KO;
+
   return (
     <>
       {/* 1. 장인의 철학 & 당일 제조 공정 */}
@@ -128,12 +238,22 @@ export default function HeritageStorySection({
               <Award className="h-3.5 w-3.5" /> MASTER &amp; CRAFT
             </span>
             <h2 className="font-serif-kr mt-4 text-2xl font-bold leading-snug text-stone-900 sm:text-3xl">
-              김치장인 이재하와 김주리 대표가
-              <br className="hidden sm:block" /> 매일 지켜온 한 상의 진심
+              {isEn ? (
+                <>
+                  Master Lee Jae-ha &amp; Founder Kim Jury:
+                  <br className="hidden sm:block" /> Sincerity Served at Every Table
+                </>
+              ) : (
+                <>
+                  김치장인 이재하와 김주리 대표가
+                  <br className="hidden sm:block" /> 매일 지켜온 한 상의 진심
+                </>
+              )}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-stone-600">
-              식당에서 바로 내드리는 그 신뢰와 청결 그대로, 원재료 선별부터
-              양념 배합·포장까지 모든 과정을 직접 검수합니다.
+              {isEn
+                ? 'With the same cleanliness and trust we serve in our dining rooms, we personally inspect every step from ingredient sourcing to seasoning and packing.'
+                : '식당에서 바로 내드리는 그 신뢰와 청결 그대로, 원재료 선별부터 양념 배합·포장까지 모든 과정을 직접 검수합니다.'}
             </p>
           </div>
 
@@ -145,14 +265,18 @@ export default function HeritageStorySection({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/brand/master-leejaeha-cabbage.jpg"
-                    alt="국산 배추를 들고 있는 김치장인 이재하"
+                    alt={
+                      isEn
+                        ? 'Kimchi Master Lee Jae-ha holding fresh Korean napa cabbage'
+                        : '국산 배추를 들고 있는 김치장인 이재하'
+                    }
                     className="h-full w-full object-cover object-top"
                   />
                   <span
                     className="absolute left-3.5 top-3.5 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider text-white"
                     style={{ backgroundColor: '#B92B27' }}
                   >
-                    김치장인
+                    {isEn ? 'Kimchi Master' : '김치장인'}
                   </span>
                 </div>
                 <div className="flex flex-col justify-center p-6 sm:col-span-6">
@@ -163,15 +287,17 @@ export default function HeritageStorySection({
                     KIMCHI MASTER
                   </p>
                   <h3 className="font-serif-kr mt-2 text-xl font-bold text-stone-900">
-                    이재하 김치장인
+                    {isEn ? 'Master Lee Jae-ha' : '이재하 김치장인'}
                   </h3>
                   <p className="mt-3 text-xs leading-relaxed text-stone-600 sm:text-sm">
-                    “김치는 결국 재료와 정직함의 차이입니다. 내 식탁, 내 가족이
-                    매일 먹는다는 마음으로 배추 한 포기, 양념 한 숟가락도 허투루
-                    넘기지 않습니다.”
+                    {isEn
+                      ? '“Great kimchi comes down to honest ingredients and dedication. As if preparing for my own family’s table, I never cut corners on a single cabbage leaf or spoonful of seasoning.”'
+                      : '“김치는 결국 재료와 정직함의 차이입니다. 내 식탁, 내 가족이 매일 먹는다는 마음으로 배추 한 포기, 양념 한 숟가락도 허투루 넘기지 않습니다.”'}
                   </p>
                   <div className="mt-5 border-t border-stone-200 pt-3 text-[11px] font-medium text-stone-500">
-                    100% 국산 농산물 · 황금비율 수제 양념 원칙
+                    {isEn
+                      ? '100% Korean Produce · Signature Golden-Ratio Paste'
+                      : '100% 국산 농산물 · 황금비율 수제 양념 원칙'}
                   </div>
                 </div>
               </div>
@@ -183,29 +309,39 @@ export default function HeritageStorySection({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/brand/ceo-kimjuri-kitchen.jpg"
-                    alt="주방에서 유기그릇 김치를 들고 웃는 김주리 대표"
+                    alt={
+                      isEn
+                        ? 'Founder Kim Jury smiling with a brass bowl of fresh kimchi in the kitchen'
+                        : '주방에서 유기그릇 김치를 들고 웃는 김주리 대표'
+                    }
                     className="h-full w-full object-cover object-top"
                   />
                   <span className="absolute bottom-3 left-3 rounded-full bg-stone-900/80 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-xs">
-                    주방 총괄 검수
+                    {isEn ? 'Kitchen Quality Lead' : '주방 총괄 검수'}
                   </span>
                 </div>
                 <div className="relative min-h-[260px] bg-stone-200">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/brand/ceo-kimjuri-hall.jpg"
-                    alt="김주리 곤드레밥집 매장 홀의 김주리 대표"
+                    alt={
+                      isEn
+                        ? 'Founder Kim Jury welcoming guests at Kim Jury Gondre Bapsang'
+                        : '김주리 곤드레밥집 매장 홀의 김주리 대표'
+                    }
                     className="h-full w-full object-cover object-top"
                   />
                   <span className="absolute bottom-3 left-3 rounded-full bg-stone-900/80 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-xs">
-                    구월·서구점 현장
+                    {isEn ? 'Guwol & Seogu Floor' : '구월·서구점 현장'}
                   </span>
                 </div>
               </div>
               <div className="border-t border-stone-200/80 bg-[#FAF8F4] px-6 py-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-serif-kr text-lg font-bold text-stone-900">
-                    김주리 대표 · 매장 직영 운영
+                    {isEn
+                      ? 'Kim Jury · Founder & Flagships'
+                      : '김주리 대표 · 매장 직영 운영'}
                   </h3>
                   <span
                     className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white"
@@ -215,8 +351,9 @@ export default function HeritageStorySection({
                   </span>
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
-                  “매장을 찾아주신 수많은 손님들의 ‘김치만 따로 사고 싶다’는 한마디가
-                  이재하김치 공식몰의 시작이 되었습니다.”
+                  {isEn
+                    ? '“Countless guests asked if they could buy our kimchi separately — that heartfelt request inspired the launch of Lee Jae-ha Kimchi online.”'
+                    : '“매장을 찾아주신 수많은 손님들의 ‘김치만 따로 사고 싶다’는 한마디가 이재하김치 공식몰의 시작이 되었습니다.”'}
                 </p>
               </div>
             </article>
@@ -224,7 +361,7 @@ export default function HeritageStorySection({
 
           {/* 4단계 당일 제조 공정 */}
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.map((item) => (
+            {processSteps.map((item) => (
               <div
                 key={item.step}
                 className="group overflow-hidden rounded-2xl border border-stone-300/80 bg-[#FAF8F4] transition hover:-translate-y-0.5 hover:shadow-md"
@@ -268,7 +405,7 @@ export default function HeritageStorySection({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/brand/logo-gondre-stacked.png"
-                alt="김주리 곤드레밥집 2015 구월점 | 2021 서구점"
+                alt="Kim Jury Gondre Bapsang 2015 Guwol | 2021 Seogu"
                 className="h-16 w-auto object-contain sm:h-20"
               />
             </div>
@@ -279,17 +416,20 @@ export default function HeritageStorySection({
               <Leaf className="h-3.5 w-3.5" /> OFFLINE FLAGSHIP STORES
             </span>
             <h2 className="font-serif-kr mt-3 text-2xl font-bold text-stone-900 sm:text-3xl">
-              매장에서 직접 만나는 정갈한 한상차림
+              {isEn
+                ? 'Experience Our Brassware Korean Table In-Store'
+                : '매장에서 직접 만나는 정갈한 한상차림'}
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-sm text-stone-600">
-              인천 구월점·서구점 두 곳의 직영 매장에서 갓 지은 곤드레밥과
-              이재하김치, 특선 요리를 따뜻한 유기그릇 한상으로 즐기실 수 있습니다.
+              {isEn
+                ? 'Visit our Guwol and Seogu flagship restaurants in Incheon for freshly steamed gondre rice, daily kimchi, and signature main dishes.'
+                : '인천 구월점·서구점 두 곳의 직영 매장에서 갓 지은 곤드레밥과 이재하김치, 특선 요리를 따뜻한 유기그릇 한상으로 즐기실 수 있습니다.'}
             </p>
           </div>
 
           {/* 한상차림 4종 갤러리 */}
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {HANSANG_GALLERY.map((dish) => (
+            {hansangGallery.map((dish) => (
               <div
                 key={dish.name}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-stone-300/90 bg-[#FAF8F4]"
@@ -330,7 +470,7 @@ export default function HeritageStorySection({
 
           {/* 직영 2개 지점 안내 카드 */}
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {BRANCH_STORES.map((store) => (
+            {branchStores.map((store) => (
               <div
                 key={store.name}
                 className="rounded-3xl border border-stone-300 bg-[#FAF8F4] p-6 shadow-xs sm:p-7"
@@ -382,14 +522,16 @@ export default function HeritageStorySection({
           <div className="mt-10 rounded-3xl border border-stone-300/90 bg-[#FAF8F4] p-6 sm:p-7">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-serif-kr text-base font-bold text-stone-900 sm:text-lg">
-                공식 채널 바로가기
+                {isEn ? 'Official Channels' : '공식 채널 바로가기'}
               </h3>
               <span className="text-xs text-stone-500">
-                실시간 출고 소식과 브랜드 이야기를 만나보세요
+                {isEn
+                  ? 'Follow daily dispatch news and our brand stories'
+                  : '실시간 출고 소식과 브랜드 이야기를 만나보세요'}
               </span>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
-              {OFFICIAL_CHANNELS.map((ch) => (
+              {officialChannels.map((ch) => (
                 <a
                   key={ch.name}
                   href={ch.href}

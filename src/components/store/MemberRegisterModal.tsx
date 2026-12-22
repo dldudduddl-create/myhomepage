@@ -18,6 +18,7 @@ interface MemberRegisterModalProps {
   primaryColor: string;
   onSuccessCustomer?: (customer: CustomerProfile) => void;
   onSwitchToLogin?: () => void;
+  locale?: 'ko' | 'en';
 }
 
 export default function MemberRegisterModal({
@@ -27,7 +28,9 @@ export default function MemberRegisterModal({
   primaryColor,
   onSuccessCustomer,
   onSwitchToLogin,
+  locale = 'ko',
 }: MemberRegisterModalProps) {
+  const isEn = locale === 'en';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -61,27 +64,41 @@ export default function MemberRegisterModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('올바른 이메일 주소를 입력해주세요.');
+      setError(
+        isEn ? 'Please enter a valid email address.' : '올바른 이메일 주소를 입력해주세요.'
+      );
       return;
     }
     if (!validatePassword(password)) {
-      setError('비밀번호는 영문, 숫자, 특수문자를 포함하여 8자 이상이어야 합니다.');
+      setError(
+        isEn
+          ? 'Password must be at least 8 characters and include letters, numbers, and a special character.'
+          : '비밀번호는 영문, 숫자, 특수문자를 포함하여 8자 이상이어야 합니다.'
+      );
       return;
     }
     if (password !== confirmPassword) {
-      setError('비밀번호가 일치하지 않습니다.');
+      setError(isEn ? 'Passwords do not match.' : '비밀번호가 일치하지 않습니다.');
       return;
     }
     if (!name.trim()) {
-      setError('이름을 입력해주세요.');
+      setError(isEn ? 'Please enter your name.' : '이름을 입력해주세요.');
       return;
     }
     if (!validatePhoneNumber(phone)) {
-      setError('올바른 전화번호 형식이 아닙니다. (예: 010-1234-5678)');
+      setError(
+        isEn
+          ? 'Please enter a valid phone number (e.g. 010-1234-5678).'
+          : '올바른 전화번호 형식이 아닙니다. (예: 010-1234-5678)'
+      );
       return;
     }
     if (!termsConsent || !privacyConsent) {
-      setError('필수 약관(이용약관 및 개인정보 수집·이용)에 동의해주세요.');
+      setError(
+        isEn
+          ? 'Please agree to the required terms and privacy policy.'
+          : '필수 약관(이용약관 및 개인정보 수집·이용)에 동의해주세요.'
+      );
       return;
     }
 
@@ -104,7 +121,7 @@ export default function MemberRegisterModal({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || '회원가입 처리에 실패했습니다.');
+        setError(data.error || (isEn ? 'Sign up failed.' : '회원가입 처리에 실패했습니다.'));
       } else {
         try {
           const prevRaw = localStorage.getItem('gadoory_checkout_customer_v1');
@@ -124,7 +141,9 @@ export default function MemberRegisterModal({
         const cust = (data.customer || {}) as CustomerProfile;
         onSuccessCustomer?.(cust);
         setDoneInfo({
-          message: data.message || '회원가입이 완료되었습니다!',
+          message:
+            data.message ||
+            (isEn ? 'Your account has been created!' : '회원가입이 완료되었습니다!'),
           points: Number(cust.points ?? 1000),
           stamps: Number(cust.stamps ?? 1),
           coupons:
@@ -134,7 +153,11 @@ export default function MemberRegisterModal({
         });
       }
     } catch {
-      setError('네트워크 오류가 발생했습니다. 다시 시도해주세요.');
+      setError(
+        isEn
+          ? 'Network error occurred. Please try again.'
+          : '네트워크 오류가 발생했습니다. 다시 시도해주세요.'
+      );
     } finally {
       setLoading(false);
     }
@@ -146,7 +169,7 @@ export default function MemberRegisterModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="회원가입 창 닫기"
+          aria-label={isEn ? 'Close sign up modal' : '회원가입 창 닫기'}
           className="absolute right-4 top-4 rounded-full p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
         >
           <X className="h-5 w-5" />
@@ -160,25 +183,37 @@ export default function MemberRegisterModal({
             >
               <CheckCircle2 className="h-9 w-9" />
             </div>
-            <h3 className="text-2xl font-extrabold text-gray-900">회원가입 완료</h3>
+            <h3 className="text-2xl font-extrabold text-gray-900">
+              {isEn ? 'Welcome!' : '회원가입 완료'}
+            </h3>
             <p className="mt-2 text-sm text-gray-600">{doneInfo.message}</p>
 
             <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-left">
-              <p className="text-xs font-extrabold text-amber-950">🎉 신규 가입 즉시 지급된 혜택</p>
+              <p className="text-xs font-extrabold text-amber-950">
+                {isEn ? '🎉 Welcome Rewards Unlocked' : '🎉 신규 가입 즉시 지급된 혜택'}
+              </p>
               <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
                 <div className="rounded-xl bg-white px-3 py-2">
-                  <span className="text-[11px] text-gray-500">보유 포인트</span>
+                  <span className="text-[11px] text-gray-500">
+                    {isEn ? 'Points' : '보유 포인트'}
+                  </span>
                   <p className="font-extrabold text-amber-700">
                     {doneInfo.points.toLocaleString()}P
                   </p>
                 </div>
                 <div className="rounded-xl bg-white px-3 py-2">
-                  <span className="text-[11px] text-gray-500">적립 스탬프</span>
-                  <p className="font-extrabold text-violet-700">☕ {doneInfo.stamps}/10개</p>
+                  <span className="text-[11px] text-gray-500">
+                    {isEn ? 'Stamps' : '적립 스탬프'}
+                  </span>
+                  <p className="font-extrabold text-violet-700">
+                    ☕ {doneInfo.stamps}/10{isEn ? '' : '개'}
+                  </p>
                 </div>
               </div>
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-amber-900">사용 가능 쿠폰:</span>
+                <span className="text-[11px] font-semibold text-amber-900">
+                  {isEn ? 'Coupons:' : '사용 가능 쿠폰:'}
+                </span>
                 {doneInfo.coupons.map((code) => (
                   <span
                     key={code}
@@ -204,7 +239,7 @@ export default function MemberRegisterModal({
               className="mt-6 w-full rounded-xl py-3.5 text-sm font-bold text-white transition hover:opacity-95"
               style={{ backgroundColor: primaryColor }}
             >
-              쇼핑 계속하기
+              {isEn ? 'Continue Shopping' : '쇼핑 계속하기'}
             </button>
           </div>
         ) : (
@@ -217,10 +252,12 @@ export default function MemberRegisterModal({
                 {brandName.slice(0, 1)}
               </div>
               <h3 className="mt-4 text-center text-2xl sm:text-3xl font-extrabold text-gray-900">
-                회원가입
+                {isEn ? 'Sign Up' : '회원가입'}
               </h3>
               <p className="mt-1.5 text-center text-sm text-gray-600">
-                새로운 계정을 만들고 {brandName} 혜택을 이용하세요.
+                {isEn
+                  ? `Create an account to enjoy ${brandName} member perks.`
+                  : `새로운 계정을 만들고 ${brandName} 혜택을 이용하세요.`}
               </p>
             </div>
 
@@ -229,7 +266,7 @@ export default function MemberRegisterModal({
                 {/* Email */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700" htmlFor="cust-reg-email">
-                    이메일 <span className="text-red-500">*</span>
+                    {isEn ? 'Email' : '이메일'} <span className="text-red-500">*</span>
                   </label>
                   <input
                     id="cust-reg-email"
@@ -247,7 +284,7 @@ export default function MemberRegisterModal({
                 {/* Password */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700" htmlFor="cust-reg-pwd">
-                    비밀번호 <span className="text-red-500">*</span>
+                    {isEn ? 'Password' : '비밀번호'} <span className="text-red-500">*</span>
                   </label>
                   <div className="mt-1 relative">
                     <input
@@ -282,7 +319,8 @@ export default function MemberRegisterModal({
                     className="block text-sm font-medium text-gray-700"
                     htmlFor="cust-reg-pwd-confirm"
                   >
-                    비밀번호 확인 <span className="text-red-500">*</span>
+                    {isEn ? 'Confirm Password' : '비밀번호 확인'}{' '}
+                    <span className="text-red-500">*</span>
                   </label>
                   <div className="mt-1 relative">
                     <input
@@ -312,12 +350,14 @@ export default function MemberRegisterModal({
 
                 {/* 고객 정보 입력 섹션 (midcamstone 동일 구조) */}
                 <div className="pt-4 border-t border-gray-100">
-                  <h4 className="text-sm font-semibold text-gray-900 mb-4">고객 정보 입력</h4>
+                  <h4 className="text-sm font-semibold text-gray-900 mb-4">
+                    {isEn ? 'Customer Details' : '고객 정보 입력'}
+                  </h4>
                   <div className="space-y-4">
                     {/* Name */}
                     <div>
                       <label className="block text-sm font-medium text-gray-700" htmlFor="cust-reg-name">
-                        이름 <span className="text-red-500">*</span>
+                        {isEn ? 'Name' : '이름'} <span className="text-red-500">*</span>
                       </label>
                       <input
                         id="cust-reg-name"
@@ -327,14 +367,14 @@ export default function MemberRegisterModal({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         className="mt-1 appearance-none block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                        placeholder="홍길동"
+                        placeholder={isEn ? 'Jane Doe' : '홍길동'}
                       />
                     </div>
 
                     {/* Phone */}
                     <div>
                       <label className="block text-sm font-medium text-gray-700" htmlFor="cust-reg-phone">
-                        핸드폰 번호 <span className="text-red-500">*</span>
+                        {isEn ? 'Phone' : '핸드폰 번호'} <span className="text-red-500">*</span>
                       </label>
                       <input
                         id="cust-reg-phone"
@@ -351,7 +391,9 @@ export default function MemberRegisterModal({
                       />
                       {phoneInvalid && (
                         <p className="mt-1 text-xs text-red-500 font-medium">
-                          올바른 전화번호 형식이 아닙니다.
+                          {isEn
+                            ? 'Invalid phone number format.'
+                            : '올바른 전화번호 형식이 아닙니다.'}
                         </p>
                       )}
                     </div>
@@ -404,7 +446,9 @@ export default function MemberRegisterModal({
 
                     {/* 약관 동의 (midcamstone 3종 동일 구조) */}
                     <div className="space-y-3 mt-4 border-t border-gray-100 pt-4">
-                      <h4 className="text-sm font-medium text-gray-900">약관 동의</h4>
+                      <h4 className="text-sm font-medium text-gray-900">
+                        {isEn ? 'Required Terms & Consent' : '약관 동의'}
+                      </h4>
 
                       <div className="flex items-start">
                         <div className="flex items-center h-5">
@@ -422,7 +466,7 @@ export default function MemberRegisterModal({
                             htmlFor="cust-terms-consent"
                             className="font-medium text-gray-700 cursor-pointer"
                           >
-                            [필수] 이용약관 동의
+                            {isEn ? '[Required] Terms of Service' : '[필수] 이용약관 동의'}
                           </label>
                         </div>
                       </div>
@@ -443,7 +487,9 @@ export default function MemberRegisterModal({
                             htmlFor="cust-privacy-consent"
                             className="font-medium text-gray-700 cursor-pointer"
                           >
-                            [필수] 개인정보 수집 및 이용 동의
+                            {isEn
+                              ? '[Required] Privacy Policy'
+                              : '[필수] 개인정보 수집 및 이용 동의'}
                           </label>
                         </div>
                       </div>
@@ -463,10 +509,14 @@ export default function MemberRegisterModal({
                             htmlFor="cust-marketing-consent"
                             className="font-medium text-gray-700 cursor-pointer"
                           >
-                            [선택] 마케팅 정보 수신 동의
+                            {isEn
+                              ? '[Optional] Marketing & Coupon Alerts'
+                              : '[선택] 마케팅 정보 수신 동의'}
                           </label>
                           <p className="text-gray-500 text-xs mt-0.5">
-                            새로운 상품과 단골 할인쿠폰·이벤트 소식을 안내해 드립니다.
+                            {isEn
+                              ? 'Receive seasonal launches, coupons, and member events.'
+                              : '새로운 상품과 단골 할인쿠폰·이벤트 소식을 안내해 드립니다.'}
                           </p>
                         </div>
                       </div>
@@ -494,20 +544,26 @@ export default function MemberRegisterModal({
                 }
                 className="w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
-                {loading ? '가입 처리 중...' : '회원가입'}
+                {loading
+                  ? isEn
+                    ? 'Creating account...'
+                    : '가입 처리 중...'
+                  : isEn
+                  ? 'Complete Sign Up'
+                  : '회원가입'}
               </button>
             </form>
 
             {onSwitchToLogin && (
               <div className="text-center mt-6">
                 <span className="text-sm text-gray-600">
-                  이미 계정이 있으신가요?{' '}
+                  {isEn ? 'Already have an account? ' : '이미 계정이 있으신가요? '}
                   <button
                     type="button"
                     onClick={onSwitchToLogin}
                     className="font-medium text-blue-600 hover:text-blue-500 cursor-pointer"
                   >
-                    로그인
+                    {isEn ? 'Sign In' : '로그인'}
                   </button>
                 </span>
               </div>
